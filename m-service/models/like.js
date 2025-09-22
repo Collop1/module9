@@ -1,0 +1,11 @@
+const mongoose = require("mongoose"); 
+const Schema = mongoose.Schema; 
+
+const likeSchema = new Schema({ 
+  like_id: { type: Number, trim: true, required: true, unique: true },
+  user_id: { type: Number, trim: true, required: true, unique: true },
+  post_id: { type: Number, trim: true, required: true },
+  like_date: { type: Date, default: Date.now, required: true }
+}); 
+
+module.exports = mongoose.model("like", likeSchema);
